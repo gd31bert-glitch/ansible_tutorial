@@ -1,0 +1,69 @@
+---
+
+- hosts: all
+  become: true
+  pre_tasks:
+
+  - name: install updates (AlmaLinux)
+    tags: always
+    dnf:
+      update_only: yes
+      update_cache: yes
+    when: ansible_facts['distribution'] == 'AlmaLinux'
+
+  - name: install updates (Linux Mint)
+    tags: always
+    apt:
+      upgrade: dist
+      update_cache: yes
+    when: ansible_facts['distribution'] == "Linux Mint"
+
+- hosts: web_server
+  become: true
+  tasks:
+
+  - name: install apache and php packages for Linux Mint servers
+    tags: apache.apache2.linuxmint
+    apt:
+      name: 
+      - apache2
+      - libapache2-mod-php
+      state: latest
+    when: ansible_facts['distribution'] == "Linux Mint"
+
+  - name: install apache and php for AlmaLinux servers
+    tags: apache,almalinux,httpd
+    dnf:
+      name:
+      - httpd
+      - php
+      state: latest
+    when: ansible_facts['distribution'] == "AlmaLinux"
+
+- hosts: db_server
+  become: true
+  tasks:
+
+  - name: install mariadb package (AlmaLinux)
+    tags: almalinux,db,mariadb
+    dnf:
+      name: mariadb
+      state: latest
+    when: ansible_facts['distribution'] == "AlmaLinux"
+
+  - name: install mariadb package (Linux Mint)
+    tags: db,mariadb,linuxmint
+    apt:
+      name: mariadb-server
+      state: latest
+    when: ansible_facts['distribution'] == "Linux Mint"
+
+- hosts: file_server
+  become: true
+  tasks:
+
+  - name: install samba package
+    tags: samba
+    package:
+      name: samba
+      state: latest

@@ -5,10 +5,20 @@
   tasks:
 
    
-  - name: install apache and php packages
-    ansible.builtin.package:
+  - name: install apache and php packages for Ubuntu servers
+    apt:
       name: 
-      - "{{ apache_package }}"
-      - "{{ php_package }}"
+      - apache
+      - libapache2-mod-php
       state: latest
       update_cache: yes
+    when: ansibile_facts['distribution'] == "Ubuntu"
+
+  - name: install apache and php for Almalinux servers
+    dnf:
+      name:
+      - httpd
+      - php
+      state: latest
+      update_cache: yes
+    when: ansibile_facts['distribution'] == "Almalinux"

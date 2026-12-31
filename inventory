@@ -1,5 +1,11 @@
-192.168.100.50 apache_package=apache2 php_package=libapache2-mod-php
-192.168.100.157 apache_package=apache2 php_package=libapache2-mod-php
-192.168.100.200 apache_package=apache2 php_package=libapache2-mod-php
-192.168.100.170 apache_package=httpd php_package=php
+[web_server]
+192.168.100.50
+192.168.100.170
+
+[db_server]
+192.168.100.200
+192.168.100.170
+
+[file_server]
+192.168.100.157
 
