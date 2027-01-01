@@ -9,3 +9,5 @@
 [file_server]
 192.168.100.157
 
+[workstations]
+192.168.100.180
